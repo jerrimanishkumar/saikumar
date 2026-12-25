@@ -9,7 +9,7 @@ export const site = {
   linkedinUrl: 'https://linkedin.com/in/sai-kumar-597852280',
   linkedinDisplay: 'linkedin.com/in/sai-kumar-597852280',
   resumeHref: '/m-sai-kumar-resume.pdf',
-  resumeFileName: 'M-Sai-Kumar-Resume.pdf',
+  resumeFileName: 'M_Sai_Kumar_Resume.pdf',
 }
 
 export const navItems = [
