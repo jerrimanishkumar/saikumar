@@ -1,0 +1,273 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: var(--font-great-vibes), 'Brush Script MT', cursive;
+  --font-at: var(--font-inter-tight), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-at-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --color-void: var(--void);
+  --color-coal: var(--coal);
+  --color-ash: var(--ash);
+  --color-smoke: var(--smoke);
+  --color-lime: var(--lime);
+
+  --color-canvas: var(--canvas);
+  --color-night: var(--night);
+  --color-abyss: var(--abyss);
+  --color-footer: var(--footer);
+  --color-card: var(--card);
+  --color-panel: var(--panel);
+  --color-inner: var(--inner);
+  --color-edge: var(--edge);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-snow: var(--snow);
+  --color-fog: var(--fog);
+  --color-mist: var(--mist);
+
+  --color-background: var(--canvas);
+  --color-foreground: var(--snow);
+  --color-card-foreground: var(--snow);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--snow);
+  --color-primary: var(--sun);
+  --color-primary-foreground: #000000;
+  --color-secondary: var(--panel);
+  --color-secondary-foreground: var(--snow);
+  --color-muted: var(--card);
+  --color-muted-foreground: var(--fog);
+  --color-accent: var(--sun);
+  --color-accent-foreground: #000000;
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: var(--snow);
+  --color-border: var(--edge);
+  --color-input: var(--edge);
+  --color-ring: var(--sun);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #202020;
+  --night: #111111;
+  --abyss: #0f0f0f;
+  --footer: #141414;
+  --card: #1b1b1b;
+  --panel: #262626;
+  --inner: #1d1d1d;
+  --edge: #2d2d2d;
+  --sun: #fed700;
+  --sky: #1f9ff0;
+  --snow: #f5f5f5;
+  --fog: #aaaaaa;
+  --mist: #d2d2d2;
+  --void: #080808;
+  --coal: #101010;
+  --ash: #8c8c8c;
+  --smoke: #f5f5f5;
+  --lime: #c8ff2e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-snow antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 73.125rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .ref-card {
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+  }
+
+  .ref-panel {
+    background: var(--panel);
+    border: 1px solid #333333;
+    border-radius: 14px;
+  }
+
+  .ref-inner {
+    background: var(--inner);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+  }
+
+  .ref-input {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background: #d9d9d9;
+    padding: 0.8rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: #1a1a1a;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .ref-input::placeholder {
+    color: #6b6b6b;
+  }
+
+  .ref-input:focus {
+    background: #ffffff;
+    border-color: var(--sun);
+    outline: none;
+  }
+
+  .link-quiet {
+    position: relative;
+  }
+
+  .link-quiet::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-quiet:hover::after,
+  .link-quiet:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-d1 {
+  animation-delay: 80ms;
+}
+
+.rise-d2 {
+  animation-delay: 160ms;
+}
+
+.rise-d3 {
+  animation-delay: 240ms;
+}
+
+.rise-d4 {
+  animation-delay: 320ms;
+}
+
+.rise-d5 {
+  animation-delay: 420ms;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 52s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  .marquee {
+    overflow: visible;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+}
