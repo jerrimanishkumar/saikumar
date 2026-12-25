@@ -6,8 +6,8 @@ export const site = {
   phoneDisplay: '+91 89783 31859',
   phoneHref: 'tel:+918978331859',
   location: 'Nellore, Andhra Pradesh, India',
-  linkedinUrl: 'https://linkedin.com/in/sai-kumar-597852280',
-  linkedinDisplay: 'linkedin.com/in/sai-kumar-597852280',
+linkedinUrl: 'https://www.linkedin.com/in/sai-kumar-yadav-597852280/',
+linkedinDisplay: 'linkedin.com/in/sai-kumar-yadav-597852280',
   resumeHref: '/m-sai-kumar-resume.pdf',
   resumeFileName: 'M_Sai_Kumar_Resume.pdf',
 }
